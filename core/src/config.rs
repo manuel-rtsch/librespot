@@ -7,11 +7,14 @@ pub(crate) const KEYMASTER_CLIENT_ID: &str = "65b708073fc0480ea92a077233ca87bd";
 pub(crate) const ANDROID_CLIENT_ID: &str = "9a8d2f0ce77a4e248bb71fefcb557637";
 pub(crate) const IOS_CLIENT_ID: &str = "58bd3c95768941ea9eb4350aaa033eb3";
 
-// Easily adjust the current platform to mock the behavior on it. If for example
-// android or ios needs to be mocked, the `os_version` has to be set to a valid version.
-// Otherwise, client-token or login5 requests will fail with a generic invalid-credential error.
+// Sidetrack patch: this build authenticates with the desktop/keymaster client id, and
+// Login5/client-token requests are bound to the client id implied by this platform string.
+// Reporting "android" here would pair an Android client id with a desktop token and the
+// requests fail with a generic invalid-credential error. Keep the platform at "linux"
+// until upstream can spoof OS and os_version without a source change
+// (librespot-org/librespot#1764).
 /// See [std::env::consts::OS]
-pub const OS: &str = std::env::consts::OS;
+pub const OS: &str = "linux";
 
 // valid versions for some os:
 // 'android': 30
